@@ -41,4 +41,14 @@ export class HrdataService {
             );
     }
 
+    textTOOSpeech(textData:string) {
+        const speak = new SpeechSynthesisUtterance(textData);
+
+        speak.pitch = 1;
+        speak.rate = 1;
+        speak.lang = 'en-IN';
+
+        window.speechSynthesis.speak(speak);
+    }
+
 }

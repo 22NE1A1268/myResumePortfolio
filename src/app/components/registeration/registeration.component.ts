@@ -42,7 +42,8 @@ export class RegisterationComponent implements OnInit {
         this.httpRequest.postData(hrData).subscribe((response) => {
             console.log(response);
             this.formDataFromHr.reset();
-            alert(`Request is Sent to ${hrData.HRName}`);
+            
+            this.httpRequest.textTOOSpeech(hrData.HRName + "Request Sent Sucessfully");
         })
     }
 

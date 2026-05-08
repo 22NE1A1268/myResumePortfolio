@@ -12,9 +12,10 @@ export class IntropageComponent {
     speechMode(text: string) {
         const textToSpeech = new SpeechSynthesisUtterance(text);
 
-        textToSpeech.lang = 'en-Us';
+        textToSpeech.lang = 'te-IN';
         textToSpeech.rate = 1;
 
         window.speechSynthesis.speak(textToSpeech);
     }
+
 }

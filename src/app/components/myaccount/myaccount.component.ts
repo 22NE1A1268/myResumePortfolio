@@ -2,6 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from 'src/services/auth.service';
+import { HrdataService } from 'src/services/hrdata.service';
 
 @Component({
     selector: 'app-myaccount',
@@ -12,10 +13,13 @@ export class MyaccountComponent implements OnInit {
 
     adminLogin!: FormGroup;
     constructor(private formBuilder: FormBuilder,
-        private authservice: AuthService
+        private authservice: AuthService,
+        private hrservice: HrdataService
     ) { }
 
     ngOnInit() {
+
+        
 
         this.adminLogin = this.formBuilder.group({
             id: new FormControl(null, [Validators.required]),
@@ -42,8 +46,9 @@ export class MyaccountComponent implements OnInit {
         const isLoginSuccessful = this.authservice.login(adminCred);
 
         if (isLoginSuccessful) {
-
-            alert('Login Successful');
+           
+            this.hrservice.textTOOSpeech('Hello Buddy, Authentication Successfull')
+            
 
             this.adminLogin.reset();
 
@@ -56,6 +61,8 @@ export class MyaccountComponent implements OnInit {
 
             console.log('Login failed');
         }
+
+        
     }
 
 }
