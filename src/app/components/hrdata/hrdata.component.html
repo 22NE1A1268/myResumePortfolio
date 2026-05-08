@@ -1,0 +1,141 @@
+<!-- HR Dashboard Section -->
+
+<section class="dashboard-section py-5">
+
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="dashboard-header mb-5">
+
+            <div>
+
+                <h2 class="dashboard-title">
+                    HR Request Dashboard
+                </h2>
+
+                <p class="dashboard-subtitle">
+                    Manage and view hiring requests received from recruiters
+                </p>
+
+            </div>
+
+            <button class="btn btn-info rounded-pill px-4" onclick="exportHrData()">
+
+                <i class="bi bi-download me-2"></i>
+
+                Export Data
+
+            </button>
+
+        </div>
+
+        <!-- Responsive Table -->
+        <div class="table-responsive">
+
+            <table class="table custom-table align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>HR Name</th>
+
+                        <th>Company</th>
+
+                        <th>Email</th>
+
+                        <th>Role</th>
+
+                        <th>Contact</th>
+
+                        <th>Message</th>
+
+                        <th>Date</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr *ngFor="let hr of hrData; let i = index">
+
+                        <td>
+                            {{i + 1}}
+                        </td>
+
+                        <td>
+
+                            <div class="d-flex align-items-center gap-2">
+
+                                <div class="profile-circle">
+
+                                    {{hr.HRName.charAt(0)}}
+
+                                </div>
+
+                                {{hr.HRName}}
+
+                            </div>
+
+                        </td>
+
+                        <td>
+                            {{hr.CompanyName}}
+                        </td>
+
+                        <td>
+
+                            <a [href]="'mailto:' + hr.HREmail" class="email-link">
+
+                                {{hr.HREmail}}
+
+                            </a>
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-info text-dark">
+
+                                {{hr.OfferedRole}}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <a [href]="'tel:' + hr.HrContact" class="contact-link">
+
+                                {{hr.HrContact}}
+
+                            </a>
+
+                        </td>
+
+                        <td class="message-column">
+
+                            {{hr.Message}}
+
+                        </td>
+
+                        <td class="message-column">
+
+                            {{hr.date}}
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>

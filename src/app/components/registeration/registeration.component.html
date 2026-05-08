@@ -1,0 +1,140 @@
+<!-- Registration Form Section -->
+
+<section class="register-section d-flex align-items-center">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8 col-md-10">
+
+                <div class="register-card shadow-lg">
+
+                    <!-- Heading -->
+                    <div class="text-center mb-4">
+
+                        <h2 class="fw-bold text-info">
+                            Hiring Request Form
+                        </h2>
+
+                        <p class="text-light-emphasis">
+                            Connect with me for opportunities and collaborations
+                        </p>
+
+                    </div>
+
+                    <!-- Form -->
+                    <form [formGroup]="formDataFromHr" (ngSubmit)="OnClickSubmit()">
+
+                        <div class="row">
+
+                            <!-- HR Name -->
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+                                    HR Name
+                                </label>
+
+                                <input type="text" formControlName="hrName" class="form-control custom-input"
+                                    placeholder="Enter HR Name">
+
+                                <small class="text-danger" *ngIf="formDataFromHr.get('hrName')?.touched &&
+                                           formDataFromHr.get('hrName')?.invalid">
+
+                                    HR Name is required
+                                </small>
+
+                            </div>
+
+                            <!-- Company -->
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+                                    Company Name
+                                </label>
+
+                                <input type="text" formControlName="companyName" class="form-control custom-input"
+                                    placeholder="Enter Company Name">
+
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+                                    Email Address
+                                </label>
+
+                                <input type="email" formControlName="email" class="form-control custom-input"
+                                    placeholder="Enter Email">
+
+                                <small class="text-danger" *ngIf="formDataFromHr.get('email')?.touched &&
+                                           formDataFromHr.get('email')?.invalid">
+
+                                    Enter valid email
+                                </small>
+
+                            </div>
+
+                            <!-- Role -->
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+                                    Offered Role
+                                </label>
+
+                                <input type="text" formControlName="role" class="form-control custom-input"
+                                    placeholder="Enter Role">
+
+                            </div>
+
+                            <!-- Contact -->
+                            <div class="col-md-12 mb-4">
+
+                                <label class="form-label fw-semibold">
+                                    Contact Number
+                                </label>
+
+                                <input type="text" formControlName="contact" class="form-control custom-input"
+                                    placeholder="Enter Contact Number">
+
+                            </div>
+
+                            <!-- Message -->
+                            <div class="col-md-12 mb-4">
+
+                                <label class="form-label fw-semibold">
+                                    Message
+                                </label>
+
+                                <textarea rows="5" formControlName="message" class="form-control custom-input"
+                                    placeholder="Write your message here">
+                                </textarea>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="text-center mt-3">
+
+                            <button type="submit" [disabled]="formDataFromHr.invalid"
+                                class="btn btn-info px-5 py-2 rounded-pill fw-semibold shadow">
+
+                                Send Request
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

@@ -1,0 +1,80 @@
+/* Full Section */
+
+.register-section {
+    min-height: 100vh;
+    background: linear-gradient(to right, #0f172a, #111827, #1e293b);
+    padding: 80px 0;
+}
+
+/* Form Card */
+
+.register-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    color: white;
+}
+
+/* Inputs */
+
+.custom-input {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+    border-radius: 12px;
+    padding: 12px;
+    transition: 0.3s ease;
+}
+
+/* Placeholder */
+
+.custom-input::placeholder {
+    color: #cbd5e1;
+}
+
+/* Focus */
+
+.custom-input:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #0dcaf0;
+    box-shadow: 0 0 10px rgba(13, 202, 240, 0.4);
+    color: white;
+}
+
+/* Labels */
+
+.form-label {
+    color: #f8fafc;
+}
+
+/* Button */
+
+.btn {
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+/* Disabled Button */
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+
+@media(max-width:768px) {
+
+    .register-card {
+        padding: 25px;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+}
